@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRDS – Groupe de Recherches pour le Développement Socio-Économique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #1a3a2a;
+      --green-mid: #2d6a4f;
+      --green-light: #52b788;
+      --gold: #c9a84c;
+      --gold-light: #e8c97e;
+      --cream: #f7f3ee;
+      --text-dark: #1c1c1c;
+      --text-muted: #5a5a5a;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,58,42,0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo span { color: var(--white); font-weight: 400; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    #accueil {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 55%, #1b4332 100%);
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #accueil::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(82,183,136,0.1) 0%, transparent 40%);
+    }
+    #accueil::after {
+      content: '';
+      position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+      width: 500px; height: 500px;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 50%;
+    }
+    .hero-content { position: relative; max-width: 720px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+    .hero-cta {
+      display: inline-flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--green-dark);
+      padding: 14px 32px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 12px 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute; bottom: 48px; left: 5%; right: 5%;
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+    .stat { border-left: 2px solid var(--gold); padding-left: 1rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── SECTIONS COMMUNES ── */
+    section { padding: 90px 5%; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { color: var(--gold); font-style: normal; }
+    .section-divider {
+      width: 48px; height: 3px;
+      background: var(--gold);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── À PROPOS ── */
+    #apropos { background: var(--cream); }
+    .apropos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1200px;
+    }
+    .apropos-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+    .apropos-right {}
+    .apropos-card {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+    .apropos-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.4rem;
+    }
+    .apropos-card p { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+    .members-note {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.8);
+      padding: 1.2rem 1.8rem;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--gold);
+      margin-top: 1.5rem;
+    }
+
+    /* ── DOMAINES ── */
+    #domaines { background: var(--white); }
+    .domaines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+    }
+    .domaine-card {
+      padding: 2rem 1.8rem;
+      border: 1px solid #e5e0d8;
+      border-top: 4px solid var(--green-mid);
+      transition: border-top-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .domaine-card:hover {
+      border-top-color: var(--gold);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      transform: translateY(-4px);
+    }
+    .domaine-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .domaine-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+    .domaine-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── ACTIONS ── */
+    #actions { background: var(--green-dark); }
+    #actions .section-tag { color: var(--gold-light); }
+    #actions .section-title { color: var(--white); }
+    #actions .section-divider { background: var(--gold); }
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+    }
+    .action-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 1.8rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .action-card:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+    }
+    .action-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.3);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .action-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .action-card p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+    /* ── ZONE ── */
+    #zone { background: var(--cream); }
+    .zone-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+    }
+    .zone-map {
+      background: var(--green-dark);
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .zone-map-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .regions { display: flex; flex-direction: column; gap: 0.6rem; }
+    .region-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.6rem 1rem;
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid var(--gold);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+    .region-item.active {
+      background: rgba(201,168,76,0.15);
+      color: var(--white);
+      font-weight: 600;
+    }
+    .region-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+    .zone-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1.05rem; }
+    .zone-highlight {
+      display: inline-block;
+      background: var(--green-dark);
+      color: var(--gold-light);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    /* ── ÉQUIPE ── */
+    #equipe { background: var(--white); }
+    .equipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+    }
+    .membre-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem 2rem;
+      border: 1px solid #e5e0d8;
+    }
+    .membre-avatar {
+      width: 72px; height: 72px;
+      background: var(--green-dark);
+      border-radius: 50%;
+      margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      border: 3px solid var(--gold);
+    }
+    .membre-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.3rem;
+    }
+    .membre-role {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .membre-info { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--green-dark); }
+    #contact .section-tag { color: var(--gold-light); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-divider { background: var(--gold); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1000px;
+    }
+    .contact-info p { color: rgba(255,255,255,0.7); font-size: 1rem; margin-bottom: 2rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .contact-item-text { color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+    .contact-item-text strong { color: var(--gold-light); display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
+    .contact-form-note {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem;
+    }
+    .contact-form-note h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .contact-form-note p { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .contact-detail { display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid var(--gold);
+    }
+    .contact-row span:first-child { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-row span:last-child { color: var(--white); font-size: 0.95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f16;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.85rem;
+      border-top: 2px solid var(--gold);
+    }
+    footer strong { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── GALERIE PHOTOS ── */
+    #galerie { background: var(--white); }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 12px;
+      max-width: 1200px;
+    }
+    .galerie-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .galerie-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .galerie-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .galerie-item:hover img { transform: scale(1.06); }
+    .galerie-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,58,42,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex; align-items: flex-end;
+      padding: 1.2rem;
+    }
+    .galerie-item:hover .galerie-overlay { opacity: 1; }
+    .galerie-caption {
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── HERO PHOTO BACKGROUND ── */
+    .hero-photo-strip {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 38%;
+      overflow: hidden;
+      opacity: 0.18;
+    }
+    .hero-photo-strip img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .apropos-grid, .zone-content, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galerie-item:first-child { grid-column: span 2; grid-row: span 1; }
+      .hero-photo-strip { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GRDS <span>Togo</span></div>
+  <ul class="nav-links">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#domaines">Domaines</a></li>
+    <li><a href="#actions">Actions</a></li>
+    <li><a href="#zone">Zone</a></li>
+    <li><a href="#equipe">Équipe</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="accueil">
+  <div class="hero-photo-strip">
+    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80" alt="Agriculture Afrique" />
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Association sans but lucratif · Kara, Togo</span>
+    <h1 class="hero-title">
+      Promouvoir le <em>développement</em><br>socio-économique au Togo
+    </h1>
+    <p class="hero-sub">
+      Le GRDS mobilise des acteurs engagés pour améliorer les conditions de vie des ménages, soutenir l'agriculture familiale et favoriser l'insertion des jeunes sur toute la chaîne de valeur agricole.
+    </p>
+    <div class="hero-cta">
+      <a href="#domaines" class="btn-primary">Nos domaines d'action</a>
+      <a href="#contact" class="btn-outline">Nous contacter</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Régions couvertes</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">28</span>
+      <span class="stat-label">Membres fondateurs</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2020</span>
+      <span class="stat-label">Année de création</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Domaines d'intervention</span>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="apropos-grid">
+    <div class="apropos-text">
+      <span class="section-tag">À propos</span>
+      <h2 class="section-title">Qui sommes-<em>nous</em> ?</h2>
+      <div class="section-divider"></div>
+      <p>
+        Le <strong>Groupe de Recherches pour le Développement Socio-Économique (GRDS)</strong> est une association sans but lucratif créée le 10 septembre 2020 à Kara, Togo. Elle est officiellement enregistrée sous le n° 431 du 14 juillet 2021.
+      </p>
+      <p>
+        Né de la volonté commune de trois acteurs économiques et de 25 personnes physiques — dont 18 femmes — le GRDS mutualise des compétences variées pour booster le développement local et améliorer les conditions de vie des ménages tout au long de la chaîne de valeur agricole.
+      </p>
+      <p>
+        Notre but : <strong>promouvoir le développement socio-économique et culturel de toutes les couches sociales au Togo et en Afrique</strong>, en préservant un développement durable.
+      </p>
+    </div>
+    <div class="apropos-right">
+      <div class="apropos-card">
+        <h4>🌿 Association des anciens étudiants de l'Université de Kara</h4>
+        <p>Œuvre pour l'insertion économique des jeunes diplômés, l'entrepreneuriat et la mobilisation des ressources.</p>
+      </div>
+      <div class="apropos-card">
+        <h4>📊 Bureau d'études et de recherches</h4>
+        <p>Expertise en montage et gestion de projets, et centre de formation en ressources humaines.</p>
+      </div>
+      <div class="apropos-card">
+        <h4>🌱 OPAB – Organisation pour la Promotion de l'Agriculture Bio</h4>
+        <p>Promeut le droit des producteurs à l'accès au marché via la vente groupée et la sensibilisation aux produits locaux.</p>
+      </div>
+      <div class="members-note">
+        <strong>28 membres fondateurs</strong> dont 18 femmes — un engagement fort pour l'équité de genre dans le développement local.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINES -->
+<section id="domaines">
+  <span class="section-tag">Nos domaines</span>
+  <h2 class="section-title">Champs d'<em>intervention</em></h2>
+  <div class="section-divider"></div>
+  <div class="domaines-grid">
+    <div class="domaine-card">
+      <span class="domaine-icon">🌾</span>
+      <h3>Agriculture familiale</h3>
+      <p>Appui aux producteurs, diffusion de pratiques agricoles durables et résilientes, notamment sur la chaîne de valeur du soja biologique.</p>
+    </div>
+    <div class="domaine-card">
+      <span class="domaine-icon">🏭</span>
+      <h3>Transformation des produits locaux</h3>
+      <p>Accompagnement des transformateurs dans la démarche qualité et la valorisation des produits agroalimentaires locaux.</p>
+    </div>
+    <div class="domaine-card">
+      <span class="domaine-icon">📚</span>
+      <h3>Formation professionnelle</h3>
+      <p>Renforcement des capacités des jeunes diplômés en comptabilité, gestion d'entreprise et techniques de recherche d'emploi.</p>
+    </div>
+    <div class="domaine-card">
+      <span class="domaine-icon">🤝</span>
+      <h3>Commerce équitable</h3>
+      <p>Mobilisation des acteurs pour un développement durable des systèmes alimentaires et un accès équitable aux marchés.</p>
+    </div>
+    <div class="domaine-card">
+      <span class="domaine-icon">♀️</span>
+      <h3>Équité de genre</h3>
+      <p>Promotion de l'égalité et de l'équité de genre dans toutes les sphères d'intervention, avec une majorité de femmes parmi les membres fondateurs.</p>
+    </div>
+    <div class="domaine-card">
+      <span class="domaine-icon">💡</span>
+      <h3>Éducation à la consommation</h3>
+      <p>Sensibilisation des ménages et consommateurs à préférer les produits locaux aux produits importés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <span class="section-tag">En images</span>
+  <h2 class="section-title">Notre <em>terrain</em></h2>
+  <div class="section-divider"></div>
+  <div class="galerie-grid">
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=900&q=80" alt="Agricultrice Afrique" />
+      <div class="galerie-overlay"><span class="galerie-caption">Agriculture familiale</span></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&q=80" alt="Récolte soja" />
+      <div class="galerie-overlay"><span class="galerie-caption">Production de soja biologique</span></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="Formation professionnelle" />
+      <div class="galerie-overlay"><span class="galerie-caption">Formation professionnelle</span></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=600&q=80" alt="Marché local" />
+      <div class="galerie-overlay"><span class="galerie-caption">Commerce équitable</span></div>
+    </div>
+    <div class="galerie-item">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&q=80" alt="Femmes agriculture" />
+      <div class="galerie-overlay"><span class="galerie-caption">Équité de genre</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS -->
+<section id="actions">
+  <span class="section-tag">Nos actions</span>
+  <h2 class="section-title">Ce que nous <em>faisons</em></h2>
+  <div class="section-divider"></div>
+  <div class="actions-grid">
+    <div class="action-card">
+      <span class="action-num">01</span>
+      <h3>Production de soja biologique</h3>
+      <p>Organisation d'ateliers sur la chaîne de valeur du soja : respect de l'historique des parcelles, choix de la bonne semence, accroissement de la production.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-num">02</span>
+      <h3>Renforcement des capacités</h3>
+      <p>Formations en comptabilité, gestion d'entreprise et techniques de recherche d'emploi pour les jeunes diplômés sans emploi.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-num">03</span>
+      <h3>Sensibilisation à l'hygiène</h3>
+      <p>Actions de sensibilisation auprès des manipulateurs de denrées alimentaires sur les bonnes pratiques d'hygiène et de production.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-num">04</span>
+      <h3>Appui à la commercialisation</h3>
+      <p>Accompagnement des bénéficiaires pour favoriser l'écoulement rapide des produits issus de l'agriculture et de la transformation.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-num">05</span>
+      <h3>Pratiques agricoles durables</h3>
+      <p>Amélioration et diffusion de techniques agricoles résilientes pour une production accrue et respectueuse de l'environnement.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-num">06</span>
+      <h3>Contrôle qualité</h3>
+      <p>Accompagnement des transformateurs dans les démarches de contrôle qualité pour valoriser les produits locaux sur les marchés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE D'INTERVENTION -->
+<section id="zone">
+  <div class="zone-content">
+    <div class="zone-text">
+      <span class="section-tag">Zone d'intervention</span>
+      <h2 class="section-title">Présence sur tout le <em>territoire</em></h2>
+      <div class="section-divider"></div>
+      <p>
+        GRDS intervient dans les <strong>cinq régions économiques du Togo</strong>, avec un siège social établi à Kara, dans la région de la Kara.
+      </p>
+      <p>
+        Les actions sont principalement focalisées dans les chefs-lieux de région, où sont concentrés les consommateurs, les unités de production agroalimentaire et les étudiants en formation.
+      </p>
+      <p>
+        Les lauréats en fin de formation se retrouvent ensuite dans l'ensemble des cinq régions économiques, assurant un impact territorial durable.
+      </p>
+      <span class="zone-highlight">Siège : Kara, région de la Kara</span>
+    </div>
+    <div class="zone-map">
+      <div class="zone-map-title">🗺️ Régions du Togo</div>
+      <div class="regions">
+        <div class="region-item"><span class="region-dot"></span>Région Maritime</div>
+        <div class="region-item"><span class="region-dot"></span>Région des Plateaux</div>
+        <div class="region-item"><span class="region-dot"></span>Région Centrale</div>
+        <div class="region-item active"><span class="region-dot"></span>Région de la Kara ★ Siège</div>
+        <div class="region-item"><span class="region-dot"></span>Région des Savanes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section id="equipe">
+  <span class="section-tag">Notre équipe</span>
+  <h2 class="section-title">Bureau <em>Exécutif</em></h2>
+  <div class="section-divider"></div>
+  <div class="equipe-grid">
+    <div class="membre-card">
+      <div class="membre-avatar">KT</div>
+      <div class="membre-name">KOLOU Tchaa</div>
+      <div class="membre-role">Président</div>
+      <div class="membre-info">Gestionnaire comptable · 40 ans<br>Kara, quartier Agodé</div>
+    </div>
+    <div class="membre-card">
+      <div class="membre-avatar">AC</div>
+      <div class="membre-name">ASSOTI E. Christine</div>
+      <div class="membre-role">Secrétaire Générale</div>
+      <div class="membre-info">Gestionnaire comptable · 27 ans<br>Kara, quartier Agodé</div>
+    </div>
+    <div class="membre-card">
+      <div class="membre-avatar">TE</div>
+      <div class="membre-name">TCHONDA Esso-solam</div>
+      <div class="membre-role">Trésorière</div>
+      <div class="membre-info">Institutrice · 33 ans<br>Kara, quartier Agodé</div>
+    </div>
+    <div class="membre-card">
+      <div class="membre-avatar">AE</div>
+      <div class="membre-name">ASSOTI Essowe</div>
+      <div class="membre-role">Coordonnateur des programmes</div>
+      <div class="membre-info">Responsable opérationnel<br>Kara, Togo</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-tag">Nous contacter</span>
+  <h2 class="section-title">Travaillons <em>ensemble</em></h2>
+  <div class="section-divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Vous êtes un partenaire financier, une institution, un bailleur de fonds ou un acteur du développement ? Le GRDS est ouvert à toute collaboration visant à renforcer son impact sur le terrain.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Adresse</strong>
+          Kara, Lama Kolidé (Kozah), Togo
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <a href="mailto:grdstogo@gmail.com" style="color: var(--gold-light); text-decoration: none;">grdstogo@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Téléphone</strong>
+          +228 90 91 01 87
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏛️</div>
+        <div class="contact-item-text">
+          <strong>Enregistrement officiel</strong>
+          N° 431 du 14 juillet 2021 — Ministère de l'Administration territoriale
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-note">
+      <h3>Informations administratives</h3>
+      <p>Pour toute demande de partenariat ou d'information officielle, voici nos références :</p>
+      <div class="contact-detail">
+        <div class="contact-row">
+          <span>Statut juridique</span>
+          <span>Association Loi 1901</span>
+        </div>
+        <div class="contact-row">
+          <span>N° d'enregistrement</span>
+          <span>431 / 14.07.2021</span>
+        </div>
+        <div class="contact-row">
+          <span>Date de création</span>
+          <span>10 septembre 2020</span>
+        </div>
+        <div class="contact-row">
+          <span>Siège social</span>
+          <span>Kara, Togo</span>
+        </div>
+        <div class="contact-row">
+          <span>Coordonnateur</span>
+          <span>ASSOTI Essowe</span>
+        </div>
+        <div class="contact-row">
+          <span>Email</span>
+          <span><a href="mailto:grdstogo@gmail.com" style="color: var(--gold-light); text-decoration: none;">grdstogo@gmail.com</a></span>
+        </div>
+        <div class="contact-row">
+          <span>Contact direct</span>
+          <span>+228 90 91 01 87</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 <strong>GRDS – Groupe de Recherches pour le Développement Socio-Économique</strong> · Kara, Togo · Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
